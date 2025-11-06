@@ -1,0 +1,32 @@
+services:
+  # Backend API
+  - type: web
+    name: dinestay-backend
+    env: node
+    region: singapore
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && node server.js
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENABLE_AUTH
+        value: false
+      - key: NODE_ENV
+        value: production
+
+  # Frontend
+  - type: web
+    name: dinestay-frontend
+    env: node
+    region: singapore
+    plan: free
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: ./frontend/build
+    envVars:
+      - key: REACT_APP_API_URL
+        sync: false
